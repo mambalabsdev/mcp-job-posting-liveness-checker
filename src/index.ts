@@ -214,7 +214,7 @@ server.registerTool(
       "Give job posting URLs from Greenhouse, Lever, Ashby, Workday, or SmartRecruiters. Returns one row per URL: live or closed, job title, company, location, posted date, age in days, and when a run on your account last saw it live. Reads each ATS's own public job API. Pay per event on Apify: 0.003 USD per posting checked; unsupported URLs are free.",
     annotations: {
       title: "Check if job postings are still open, with posted date and age",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: true,
