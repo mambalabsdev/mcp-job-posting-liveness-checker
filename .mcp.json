@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-job-posting-liveness-checker"
+        "@mambalabsdev/mcp-job-posting-liveness-checker@1.0.4"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"
