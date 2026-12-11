@@ -18,7 +18,7 @@ An MCP server for the Mamba Labs Job Posting Liveness Checker actor on Apify. Is
 
 ## What it does
 
-Give job posting URLs from Greenhouse, Lever, Ashby, Workday, or SmartRecruiters. The actor asks each ATS's own public job API whether the posting is still served and returns live or closed, the posted date, the age in days, and the last time a run on your account saw it live. A posting counts as closed only after the company's board itself answers, so a wrong board name is never reported as closed.
+Give job posting URLs from Greenhouse, Lever, Ashby, Workday, or SmartRecruiters. The actor asks each ATS's own public job API whether the posting is still served and returns live or closed, the posted date, the age in days, a stale flag for live postings older than your cutoff, days since the ATS last updated it, and the last time a run on your account saw it live. A posting counts as closed only after the company's board itself answers, so a wrong board name is never reported as closed.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
 
