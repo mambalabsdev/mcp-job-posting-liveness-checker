@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs Job Posting Liveness Checker actor on Apify. Is the job still open, and how old is it.
 
+![Job Posting Liveness Checker output sample](docs/screenshots/job-posting-liveness-checker.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
