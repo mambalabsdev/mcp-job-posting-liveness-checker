@@ -77,6 +77,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 |---|---|---|---|
 | `job_urls` | array | no | Posting URLs from Greenhouse (boards.greenhouse.io, job-boards.greenhouse.io, or a company site with ?gh_jid=), Lever (jobs.lever.co), Ashby (jobs.ashbyhq.com), Workday (*.myworkdayjobs.com), or SmartRecruiters (jobs.smartrecruiters.com). Up to 5,000 per run. From Clay, put the column inside a one item list. |
 | `max_charge_usd` | string | no | Optional. The run stops before a charge that would pass this amount. Rows already checked are returned. |
+| `stale_after_days` | string | no | Optional. A live posting older than this many days gets `is_stale` true. Default 60. Whole days, 1 to 3650. |
 
 ## Pricing
 

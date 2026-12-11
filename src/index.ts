@@ -211,7 +211,7 @@ server.registerTool(
   {
     title: "Check if job postings are still open, with posted date and age",
     description:
-      "Give job posting URLs from Greenhouse, Lever, Ashby, Workday, or SmartRecruiters. Returns one row per URL: live or closed, job title, company, location, posted date, age in days, and when a run on your account last saw it live. Reads each ATS's own public job API. Pay per event on Apify: 0.003 USD per posting checked; unsupported URLs are free.",
+      "Give job posting URLs from Greenhouse, Lever, Ashby, Workday, or SmartRecruiters. Returns one row per URL: live or closed, job title, company, location, posted date, age in days, a stale flag for live postings older than your cutoff, days since the ATS last updated it, and when a run on your account last saw it live. Reads each ATS's own public job API. Pay per event on Apify: 0.003 USD per posting checked; unsupported URLs are free.",
     annotations: {
       title: "Check if job postings are still open, with posted date and age",
       readOnlyHint: false,
@@ -222,6 +222,7 @@ server.registerTool(
     inputSchema: {
       job_urls: z.array(z.string()).optional().describe("Posting URLs from Greenhouse (boards.greenhouse.io, job-boards.greenhouse.io, or a company site with ?gh_jid=), Lever (jobs.lever.co), Ashby (jobs.ashbyhq.com), Workday (*.myworkdayjobs.com), or SmartRecruiters (jobs.smartrecruiters.com). Up to 5,000 per run. From Clay, put the column inside a one item list."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before a charge that would pass this amount. Rows already checked are returned."),
+      stale_after_days: z.string().optional().describe("Optional. A live posting older than this many days gets is_stale true. Default 60. Whole days, 1 to 3650."),
     },
   },
   async (args) => runActor("qRI0ohsnkCwLeDKtw", "Job Posting Liveness Checker", asActorInput(args as Record<string, unknown>)),
