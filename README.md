@@ -71,6 +71,23 @@ Restart the client. The `check_job_posting_liveness` tool appears.
 }
 ```
 
+### Prepare a batch from a job feed
+
+A posting URL and an application link can lead to different places. This
+example uses `curl` and `jq` to build tool arguments from one page of the
+free US sample from The [Jobs API](https://thejobsapi.com/). It keeps
+Workday posting URLs and removes exact duplicates.
+
+```sh
+curl -fsS 'https://api.thejobsapi.com/v1/demo/jobs?limit=100' |
+  jq '{job_urls: [.jobs[].url | strings |
+    select(test("^https://[a-z0-9.-]+\\.myworkdayjobs\\.com/[^?#]+/job/"; "i"))] | unique}'
+```
+
+This only prints JSON. The sample changes daily and needs no key. If
+`job_urls` is empty, skip the run. Otherwise review the URLs before calling
+`check_job_posting_liveness`, which uses your Apify account.
+
 ## Inputs
 
 Every buyer facing input of the actor. Omitted inputs take the actor's own defaults.
